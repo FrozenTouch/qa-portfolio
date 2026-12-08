@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Uptime Monitor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h1 { margin-top: 0; }
+        .status {
+            padding: 15px;
+            background: #4CAF50;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .endpoints {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 5px;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 QA Uptime Monitor</h1>
+        <p>Тестовый веб-сервис для практики мониторинга и автоматизации</p>
+
+        <div class="status">✅ Service is running</div>
+
+        <div class="endpoints">
+            <h2>📡 Available endpoints:</h2>
+            <ul>
+                <li><code>GET /</code> — эта страница (200 OK)</li>
+                <li><code>GET /health</code> — health check endpoint</li>
+                <li><code>GET /api/status</code> — JSON статус сервиса</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>Deployed with ❤️ on GitHub Pages</p>
+            <p>Monitored by Python + Telegram Alerts</p>
+            <p>Author: FrozenTouch</p>
+        </div>
+    </div>
+</body>
+</html>
