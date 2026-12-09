@@ -3,70 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QA Uptime Monitor</title>
+    <title>QA Uptime Monitor | FrozenTouch</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
             min-height: 100vh;
+            color: #fff;
+            line-height: 1.6;
         }
+
         .container {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 30px;
-            border-radius: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
         }
-        h1 { margin-top: 0; }
-        .status {
-            padding: 15px;
-            background: #4CAF50;
-            border-radius: 5px;
-            margin: 20px 0;
-            font-weight: bold;
-        }
-        .endpoints {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 20px;
-            border-radius: 5px;
-        }
-        code {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 2px 8px;
-            border-radius: 3px;
-            font-family: 'Courier New', monospace;
-        }
-        .footer {
-            margin-top: 30px;
+
+        /* Header */
+        header {
             text-align: center;
-            opacity: 0.8;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            background: #4CAF50;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card p {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
             font-size: 0.9em;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 60px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin: 10px 0;
+        }
+
+        .author {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🚀 QA Uptime Monitor</h1>
-        <p>Тестовый веб-сервис для практики мониторинга и автоматизации</p>
+        <!-- Header -->
+        <header>
+            <h1>🚀 QA Uptime Monitor</h1>
+            <p class="subtitle">Автоматизированная система мониторинга веб-сервисов</p>
+            <div class="status-badge">✅ Service is Running</div>
+        </header>
 
-        <div class="status">✅ Service is running</div>
-
-        <div class="endpoints">
-            <h2>📡 Available endpoints:</h2>
-            <ul>
-                <li><code>GET /</code> — эта страница (200 OK)</li>
-                <li><code>GET /health</code> — health check endpoint</li>
-                <li><code>GET /api/status</code> — JSON статус сервиса</li>
-            </ul>
+        <!-- Tech Stack -->
+        <div class="tech-stack">
+            <div class="tech-item">🐍 Python 3</div>
+            <div class="tech-item">📡 REST API</div>
+            <div class="tech-item">🤖 Telegram Bot</div>
+            <div class="tech-item">🐧 Ubuntu Server</div>
+            <div class="tech-item">🌐 GitHub Pages</div>
+            <div class="tech-item">🔒 SSH</div>
         </div>
 
-        <div class="footer">
+        <!-- Cards -->
+        <div class="cards">
+            <!-- Endpoints Card -->
+            <div class="card">
+                <h2>📡 API Endpoints</h2>
+                <p>Доступные эндпоинты для мониторинга:</p>
+                <ul>
+                    <li><code>GET /</code> — Главная страница (200 OK)</li>
+                    <li><code>GET /health</code> — Health check endpoint</li>
+                    <li><code>GET /api/status</code> — JSON статус сервиса</li>
+                </ul>
+            </div>
+
+            <!-- Features Card -->
+            <div class="card">
+                <h2>✨ Возможности</h2>
+                <p>Что умеет система мониторинга:</p>
+                <ul>
+                    <li>✅ Проверка HTTP статус-кодов</li>
+                    <li>⏱️ Мониторинг каждые 60 секунд</li>
+                    <li>🚨 Алерты в Telegram при падении</li>
+                    <li>📊 Логирование всех проверок</li>
+                    <li>🔄 Автоматическое переподключение</li>
+                </ul>
+            </div>
+
+            <!-- Architecture Card -->
+            <div class="card">
+                <h2>🏗️ Архитектура</h2>
+                <p>Как работает система:</p>
+                <ul>
+                    <li>🖥️ <strong>VM:</strong> Ubuntu Server 26.04 LTS</li>
+                    <li>🌐 <strong>Хостинг:</strong> GitHub Pages</li>
+                    <li>🐍 <strong>Скрипт:</strong> Python + requests</li>
+                    <li>📱 <strong>Алерты:</strong> Telegram Bot API</li>
+                    <li>🔐 <strong>Доступ:</strong> SSH через VirtualBox NAT</li>
+                </ul>
+            </div>
+
+            <!-- Goals Card -->
+            <div class="card">
+                <h2>🎯 Цели проекта</h2>
+                <p>Для чего создан этот стенд:</p>
+                <ul>
+                    <li>🎓 Практика QA мониторинга</li>
+                    <li>🛠️ Изучение DevOps инструментов</li>
+                    <li>🔒 Основы кибербезопасности</li>
+                    <li>📝 Портфолио для работодателей</li>
+                    <li>🧪 Тестирование в контролируемой среде</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p class="author">👨‍💻 Author: FrozenTouch</p>
             <p>Deployed with ❤️ on GitHub Pages</p>
             <p>Monitored by Python + Telegram Alerts</p>
-            <p>Author: FrozenTouch</p>
-        </div>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.6;">
+                © 2026 QA Uptime Monitor. All rights reserved.
+            </p>
+        </footer>
     </div>
 </body>
 </html>
