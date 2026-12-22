@@ -17,3 +17,11 @@ Python-скрипт для автоматической проверки дос�
 1. Установите зависимости:
    ```bash
    pip install requests
+   ```
+   
+2. Запустите скрипт:
+   ```bash
+   python Status_code_website.py
+   ```
+   
+3. Результаты сохраняются в файл Status_code_website.
